@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 1rem;
+    /* Medical green OKLCH palette */
+    --background: 1 0 0;
+    --foreground: 0.18 0.04 145;
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.04 145;
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.04 145;
+    --primary: 0.52 0.16 145;
+    --primary-foreground: 1 0 0;
+    --secondary: 0.95 0.035 145;
+    --secondary-foreground: 0.35 0.1 145;
+    --muted: 0.96 0.015 145;
+    --muted-foreground: 0.52 0.045 145;
+    --accent: 0.94 0.04 230;
+    --accent-foreground: 0.3 0.1 230;
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 1 0 0;
+    --border: 0.91 0.022 145;
+    --input: 0.91 0.022 145;
+    --ring: 0.52 0.16 145;
+    --chart-1: 0.52 0.16 145;
+    --chart-2: 0.65 0.14 195;
+    --chart-3: 0.70 0.12 250;
+    --chart-4: 0.60 0.15 80;
+    --chart-5: 0.55 0.18 30;
+    --sidebar: 0.97 0.018 145;
+    --sidebar-foreground: 0.18 0.04 145;
+    --sidebar-primary: 0.52 0.16 145;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.94 0.03 145;
+    --sidebar-accent-foreground: 0.3 0.1 145;
+    --sidebar-border: 0.91 0.022 145;
+    --sidebar-ring: 0.52 0.16 145;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-8px) rotate(0.5deg);
+  }
+  66% {
+    transform: translateY(-4px) rotate(-0.5deg);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.animate-float {
+  animation: float-gentle 4s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-gentle 4s ease-in-out 1.5s infinite;
+}
+
+.animate-float-slow {
+  animation: float-gentle 6s ease-in-out 0.8s infinite;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.green-glow {
+  box-shadow: 0 0 40px oklch(0.52 0.16 145 / 0.15);
+}
+
+.hero-bg-transition {
+  transition: background-color 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
